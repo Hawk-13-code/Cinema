@@ -1,0 +1,55 @@
+name: Cinema iOS Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build Cinema for iOS Simulator
+        run: |
+          xcodebuild \
+            -project Cinema.xcodeproj \
+            -scheme Cinema \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath "$RUNNER_TEMP/CinemaDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Run Cinema in iOS Simulator
+        run: |
+          APP="$RUNNER_TEMP/CinemaDerivedData/Build/Products/Debug-iphonesimulator/Cinema.app"
+          DEVICE_UDID=$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')
+
+          if [ -z "$DEVICE_UDID" ]; then
+            echo "No available iPhone simulator"
+            exit 1
+          fi
+
+          xcrun simctl boot "$DEVICE_UDID"
+          xcrun simctl bootstatus "$DEVICE_UDID" -b
+          xcrun simctl install "$DEVICE_UDID" "$APP"
+          xcrun simctl launch "$DEVICE_UDID" com.example.cinema
+          sleep 8
+          xcrun simctl io "$DEVICE_UDID" screenshot "$RUNNER_TEMP/cinema-screenshot.png"
+
+      - name: Upload app and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cinema-iOS-Simulator-Results
+          path: |
+            ${{ runner.temp }}/CinemaDerivedData/Build/Products/Debug-iphonesimulator/Cinema.app
+            ${{ runner.temp }}/cinema-screenshot.png
+          if-no-files-found: warn
