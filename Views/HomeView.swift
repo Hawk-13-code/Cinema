@@ -11,7 +11,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     HStack { Text("CINEMA").font(.system(size: 24, weight: .black, design: .rounded)).tracking(2).foregroundStyle(Color(red: 0.90, green: 0.04, blue: 0.08)); Spacer(); Image(systemName: "person.crop.circle").font(.title2).foregroundStyle(.white.opacity(0.8)) }
                         .padding(.top, 10)
-                    Text("Смотрите\nлучшее кино").font(.system(size: 34, weight: .black, design: .rounded)).foregroundStyle(.white).lineSpacing(-3)
+                    Text("Смотрите\nлучшее кино").font(.system(size: 34, weight: .black, design: .rounded)).foregroundStyle(.white).lineSpacing(-3).accessibilityIdentifier("home.title")
                     featuredBanner
                     movieRail("Популярное", movies)
                     movieRail("Фантастика", movies.filter { $0.genre == "Фантастика" })
@@ -37,8 +37,8 @@ struct HomeView: View {
                     Text(String(featured.year)).foregroundStyle(.white.opacity(0.76))
                 }.font(.caption.bold())
                 HStack(spacing: 10) {
-                    NavigationLink { MovieDetailView(movie: featured) } label: { Label("Подробнее", systemImage: "play.fill").font(.subheadline.bold()).foregroundStyle(.black).padding(.horizontal, 18).padding(.vertical, 11).background(.white, in: Capsule()) }
-                    Button { withAnimation(.spring(response: 0.3)) { favorites.toggleFavorite(featured) } } label: { Image(systemName: favorites.isFavorite(featured) ? "heart.fill" : "heart").font(.headline).foregroundStyle(.white).frame(width: 42, height: 42).background(.white.opacity(0.18), in: Circle()) }
+                    NavigationLink { MovieDetailView(movie: featured) } label: { Label("Подробнее", systemImage: "play.fill").font(.subheadline.bold()).foregroundStyle(.black).padding(.horizontal, 18).padding(.vertical, 11).background(.white, in: Capsule()) }.accessibilityIdentifier("home.featured.details")
+                    Button { withAnimation(.spring(response: 0.3)) { favorites.toggleFavorite(featured) } } label: { Image(systemName: favorites.isFavorite(featured) ? "heart.fill" : "heart").font(.headline).foregroundStyle(.white).frame(width: 42, height: 42).background(.white.opacity(0.18), in: Circle()) }.accessibilityIdentifier("favorite.toggle.\(featured.id)").accessibilityValue(favorites.isFavorite(featured) ? "Избранное" : "Не в избранном")
                 }
             }.padding(18)
         }

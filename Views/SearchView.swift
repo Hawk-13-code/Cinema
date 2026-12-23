@@ -16,7 +16,7 @@ struct SearchView: View {
             VStack(spacing: 0) {
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").foregroundStyle(searchFocused ? Color(red: 0.90, green: 0.04, blue: 0.08) : .white.opacity(0.5))
-                    TextField("Фильмы и истории", text: $query).focused($searchFocused).tint(Color(red: 0.90, green: 0.04, blue: 0.08)).foregroundStyle(.white).autocorrectionDisabled()
+                    TextField("Фильмы и истории", text: $query).focused($searchFocused).tint(Color(red: 0.90, green: 0.04, blue: 0.08)).foregroundStyle(.white).autocorrectionDisabled().accessibilityIdentifier("search.field")
                     if !query.isEmpty { Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.white.opacity(0.45)) }.buttonStyle(.plain) }
                 }.padding(14).background(Color(red: 0.09, green: 0.09, blue: 0.09), in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).stroke(searchFocused ? Color(red: 0.90, green: 0.04, blue: 0.08) : .white.opacity(0.08), lineWidth: 1)).padding(.horizontal, 18).padding(.top, 8)
                 if results.isEmpty {

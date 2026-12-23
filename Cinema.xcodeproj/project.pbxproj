@@ -17,6 +17,8 @@
 		A10000000000000000000009 /* MovieCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* MovieCard.swift */; };
 		A1000000000000000000000A /* MoviePoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* MoviePoster.swift */; };
 		A1000000000000000000000B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* Assets.xcassets */; };
+		B10000000000000000000001 /* CinemaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* CinemaUITests.swift */; };
+		B10000000000000000000002 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* XCTest.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,36 +34,46 @@
 		A2000000000000000000000A /* MoviePoster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviePoster.swift; sourceTree = "<group>"; };
 		A2000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2000000000000000000000C /* Cinema.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cinema.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000001 /* CinemaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CinemaUITests.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		B20000000000000000000003 /* CinemaUITests-Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CinemaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A30000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		B40000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000002 /* XCTest.framework in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		A40000000000000000000001 = {isa = PBXGroup; children = (A40000000000000000000002 /* Cinema */, A40000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
-		A40000000000000000000002 /* Cinema */ = {isa = PBXGroup; children = (A20000000000000000000001 /* CinemaApp.swift */, A40000000000000000000004 /* Models */, A40000000000000000000005 /* ViewModels */, A40000000000000000000006 /* Views */, A40000000000000000000007 /* Components */, A2000000000000000000000B /* Assets.xcassets */, ); sourceTree = "<group>"; };
-		A40000000000000000000003 /* Products */ = {isa = PBXGroup; children = (A2000000000000000000000C /* Cinema.app */, ); name = Products; sourceTree = "<group>"; };
+		A40000000000000000000002 /* Cinema */ = {isa = PBXGroup; children = (A20000000000000000000001 /* CinemaApp.swift */, A40000000000000000000004 /* Models */, A40000000000000000000005 /* ViewModels */, A40000000000000000000006 /* Views */, A40000000000000000000007 /* Components */, A2000000000000000000000B /* Assets.xcassets */, B30000000000000000000001 /* UITests */, ); sourceTree = "<group>"; };
+		A40000000000000000000003 /* Products */ = {isa = PBXGroup; children = (A2000000000000000000000C /* Cinema.app */, B20000000000000000000003 /* CinemaUITests-Runner.app */, ); name = Products; sourceTree = "<group>"; };
 		A40000000000000000000004 /* Models */ = {isa = PBXGroup; children = (A20000000000000000000002 /* Movie.swift */, A20000000000000000000003 /* MovieData.swift */, ); path = Models; sourceTree = "<group>"; };
 		A40000000000000000000005 /* ViewModels */ = {isa = PBXGroup; children = (A20000000000000000000004 /* FavoritesViewModel.swift */, ); path = ViewModels; sourceTree = "<group>"; };
 		A40000000000000000000006 /* Views */ = {isa = PBXGroup; children = (A20000000000000000000005 /* HomeView.swift */, A20000000000000000000006 /* MovieDetailView.swift */, A20000000000000000000007 /* FavoritesView.swift */, A20000000000000000000008 /* SearchView.swift */, ); path = Views; sourceTree = "<group>"; };
 		A40000000000000000000007 /* Components */ = {isa = PBXGroup; children = (A20000000000000000000009 /* MovieCard.swift */, A2000000000000000000000A /* MoviePoster.swift */, ); path = Components; sourceTree = "<group>"; };
+		B30000000000000000000001 /* UITests */ = {isa = PBXGroup; children = (B20000000000000000000001 /* CinemaUITests.swift */, ); path = UITests; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		A50000000000000000000001 /* Cinema */ = {isa = PBXNativeTarget; buildConfigurationList = A60000000000000000000001 /* Build configuration list for PBXNativeTarget "Cinema" */; buildPhases = (A70000000000000000000001 /* Sources */, A30000000000000000000001 /* Frameworks */, A70000000000000000000002 /* Resources */, ); buildRules = (); dependencies = (); name = Cinema; productName = Cinema; productReference = A2000000000000000000000C /* Cinema.app */; productType = "com.apple.product-type.application"; };
+		B50000000000000000000001 /* CinemaUITests */ = {isa = PBXNativeTarget; buildConfigurationList = B60000000000000000000001 /* Build configuration list for PBXNativeTarget "CinemaUITests" */; buildPhases = (B40000000000000000000002 /* Sources */, B40000000000000000000001 /* Frameworks */, B40000000000000000000003 /* Resources */, ); buildRules = (); dependencies = (B50000000000000000000003 /* Target dependency */, ); name = CinemaUITests; productName = CinemaUITests; productReference = B20000000000000000000003 /* CinemaUITests-Runner.app */; productType = "com.apple.product-type.bundle.ui-testing"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A50000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; BuildIndependentTargetsInParallel = 1; TargetAttributes = {A50000000000000000000001 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = A60000000000000000000002 /* Build configuration list for PBXProject "Cinema" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = A40000000000000000000001; productRefGroup = A40000000000000000000003 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (A50000000000000000000001 /* Cinema */, ); };
+		A50000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; BuildIndependentTargetsInParallel = 1; TargetAttributes = {A50000000000000000000001 = {CreatedOnToolsVersion = 16.0; }; B50000000000000000000001 = {CreatedOnToolsVersion = 16.0; TestTargetID = A50000000000000000000001; }; }; }; buildConfigurationList = A60000000000000000000002 /* Build configuration list for PBXProject "Cinema" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = A40000000000000000000001; productRefGroup = A40000000000000000000003 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (A50000000000000000000001 /* Cinema */, B50000000000000000000001 /* CinemaUITests */, ); };
+		B50000000000000000000002 /* Container proxy */ = {isa = PBXContainerItemProxy; containerPortal = A50000000000000000000002 /* Project object */; proxyType = 1; remoteGlobalIDString = A50000000000000000000001; remoteInfo = Cinema; };
+		B50000000000000000000003 /* Target dependency */ = {isa = PBXTargetDependency; target = A50000000000000000000001 /* Cinema */; targetProxy = B50000000000000000000002 /* Container proxy */; };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A70000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000B /* Assets.xcassets in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		B40000000000000000000003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		A70000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* CinemaApp.swift in Sources */, A10000000000000000000002 /* Movie.swift in Sources */, A10000000000000000000003 /* MovieData.swift in Sources */, A10000000000000000000004 /* FavoritesViewModel.swift in Sources */, A10000000000000000000005 /* HomeView.swift in Sources */, A10000000000000000000006 /* MovieDetailView.swift in Sources */, A10000000000000000000007 /* FavoritesView.swift in Sources */, A10000000000000000000008 /* SearchView.swift in Sources */, A10000000000000000000009 /* MovieCard.swift in Sources */, A1000000000000000000000A /* MoviePoster.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		B40000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000001 /* CinemaUITests.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -69,17 +81,15 @@
 		A80000000000000000000002 /* Release project */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ANALYZER_NONNULL = YES; CLANG_CXX_LANGUAGE_STANDARD = "gnu++20"; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
 		A80000000000000000000003 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Cinema; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; PRODUCT_BUNDLE_IDENTIFIER = com.example.cinema; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; }; name = Debug; };
 		A80000000000000000000004 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Cinema; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.cinema; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; }; name = Release; };
+		B70000000000000000000001 /* Debug UI Tests */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.cinema.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = Cinema; }; name = Debug; };
+		B70000000000000000000002 /* Release UI Tests */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.example.cinema.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = Cinema; }; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
 		A60000000000000000000001 /* Build configuration list for target */ = {isa = XCConfigurationList; buildConfigurations = (A80000000000000000000003 /* Debug target */, A80000000000000000000004 /* Release target */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		A60000000000000000000002 /* Build configuration list for project */ = {isa = XCConfigurationList; buildConfigurations = (A80000000000000000000001 /* Debug project */, A80000000000000000000002 /* Release project */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B60000000000000000000001 /* Build configuration list for target CinemaUITests */ = {isa = XCConfigurationList; buildConfigurations = (B70000000000000000000001 /* Debug UI Tests */, B70000000000000000000002 /* Release UI Tests */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};
 	rootObject = A50000000000000000000002 /* Project object */;
 }
-
-
-
-
-

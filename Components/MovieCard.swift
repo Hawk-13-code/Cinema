@@ -25,6 +25,8 @@ struct MovieCard: View {
                 .buttonStyle(.plain)
                 .padding(8)
                 .accessibilityLabel(favorites.isFavorite(movie) ? "Удалить из избранного" : "Добавить в избранное")
+                .accessibilityIdentifier("favorite.toggle.\(movie.id)")
+                .accessibilityValue(favorites.isFavorite(movie) ? "Избранное" : "Не в избранном")
             }
             Text(movie.title).font(.subheadline.bold()).foregroundStyle(.white).lineLimit(1)
             HStack(spacing: 8) {
@@ -35,5 +37,6 @@ struct MovieCard: View {
         .frame(width: 140, alignment: .leading)
         .contentShape(Rectangle())
         .scaleEffect(1)
+        .accessibilityIdentifier("movie.card.\(movie.id)")
     }
 }

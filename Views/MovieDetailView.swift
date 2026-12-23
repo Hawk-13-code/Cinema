@@ -11,7 +11,7 @@ struct MovieDetailView: View {
                 ZStack(alignment: .bottomLeading) {
                     MoviePoster(movie: movie, height: 500).frame(maxWidth: .infinity).clipped()
                     LinearGradient(colors: [.clear, .black.opacity(0.35), Color(red: 0.031, green: 0.031, blue: 0.031)], startPoint: .center, endPoint: .bottom)
-                    Text(movie.title).font(.system(size: 34, weight: .black, design: .rounded)).foregroundStyle(.white).padding(20)
+                    Text(movie.title).font(.system(size: 34, weight: .black, design: .rounded)).foregroundStyle(.white).padding(20).accessibilityIdentifier("movie.detail.title")
                 }.frame(height: 500).clipped()
                 HStack(spacing: 10) {
                     Text(String(movie.year))
@@ -25,7 +25,7 @@ struct MovieDetailView: View {
                     Label(favorites.isFavorite(movie) ? "В моём списке" : "Добавить в мой список", systemImage: favorites.isFavorite(movie) ? "checkmark" : "plus")
                         .font(.subheadline.bold()).foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 14)
                         .background(Color(red: 0.90, green: 0.04, blue: 0.08), in: RoundedRectangle(cornerRadius: 12))
-                }
+                }.accessibilityIdentifier("favorite.toggle.\(movie.id)").accessibilityValue(favorites.isFavorite(movie) ? "Избранное" : "Не в избранном")
                 VStack(alignment: .leading, spacing: 8) {
                     Text("О фильме").font(.title3.bold()).foregroundStyle(.white)
                     Text(movie.description).font(.body).foregroundStyle(.white.opacity(0.72)).lineSpacing(5)

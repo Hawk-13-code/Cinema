@@ -1,4 +1,4 @@
-name: Cinema iOS Build
+name: Cinema iOS Build and UI Demo
 
 on:
   push:
@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-and-test:
     runs-on: macos-15-intel
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -15,6 +16,19 @@ jobs:
 
       - name: Show Xcode version
         run: xcodebuild -version
+
+      - name: Select available iPhone simulator
+        id: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIM_UDID=$(xcrun simctl list devices available --json | python3 -c 'import json,sys; data=json.load(sys.stdin); devices=[d for group in data["devices"].values() for d in group if d.get("isAvailable") and d.get("name", "").startswith("iPhone")]; print(devices[0]["udid"] if devices else "")')
+          if [ -z "$SIM_UDID" ]; then
+            echo "No available iPhone Simulator found" >&2
+            exit 1
+          fi
+          echo "udid=$SIM_UDID" >> "$GITHUB_OUTPUT"
+          echo "Selected simulator: $SIM_UDID"
 
       - name: Build Cinema for iOS Simulator
         run: |
@@ -27,29 +41,87 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Run Cinema in iOS Simulator
+      - name: Run UI tests, record video, and capture screenshot
+        shell: bash
+        env:
+          SIM_UDID: ${{ steps.simulator.outputs.udid }}
         run: |
-          APP="$RUNNER_TEMP/CinemaDerivedData/Build/Products/Debug-iphonesimulator/Cinema.app"
-          DEVICE_UDID=$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')
+          set -uo pipefail
 
-          if [ -z "$DEVICE_UDID" ]; then
-            echo "No available iPhone simulator"
+          VIDEO="$RUNNER_TEMP/cinema-ui-tests.mp4"
+          VIDEO_LOG="$RUNNER_TEMP/cinema-video-recorder.log"
+          TEST_LOG="$RUNNER_TEMP/cinema-ui-tests.log"
+          RESULT_BUNDLE="$RUNNER_TEMP/CinemaUITests.xcresult"
+          SCREENSHOT="$RUNNER_TEMP/cinema-screenshot.png"
+          VIDEO_PID=""
+
+          stop_video() {
+            if [ -n "$VIDEO_PID" ]; then
+              kill -INT "$VIDEO_PID" 2>/dev/null || true
+              wait "$VIDEO_PID" 2>/dev/null || true
+              VIDEO_PID=""
+            fi
+          }
+
+          cleanup() {
+            status=$?
+            trap - EXIT INT TERM
+            stop_video
+            exit "$status"
+          }
+          trap cleanup EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+
+          xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
+
+          xcrun simctl io "$SIM_UDID" recordVideo --codec=h264 "$VIDEO" >"$VIDEO_LOG" 2>&1 &
+          VIDEO_PID=$!
+          sleep 2
+
+          set +e
+          xcodebuild \
+            -project Cinema.xcodeproj \
+            -scheme Cinema \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -configuration Debug \
+            -derivedDataPath "$RUNNER_TEMP/CinemaDerivedData" \
+            -resultBundlePath "$RESULT_BUNDLE" \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            test 2>&1 | tee "$TEST_LOG"
+          TEST_STATUS=${PIPESTATUS[0]}
+          set -e
+
+          APP="$RUNNER_TEMP/CinemaDerivedData/Build/Products/Debug-iphonesimulator/Cinema.app"
+          if [ -d "$APP" ]; then
+            xcrun simctl install "$SIM_UDID" "$APP" || true
+            xcrun simctl launch "$SIM_UDID" com.example.cinema || true
+            sleep 3
+            xcrun simctl io "$SIM_UDID" screenshot "$SCREENSHOT" || true
+          fi
+
+          stop_video
+          if [ "$TEST_STATUS" -ne 0 ]; then
+            echo "xcodebuild test failed with exit code $TEST_STATUS" >&2
+            exit "$TEST_STATUS"
+          fi
+          if [ ! -s "$VIDEO" ]; then
+            echo "UI test video was not created; see $VIDEO_LOG" >&2
             exit 1
           fi
 
-          xcrun simctl boot "$DEVICE_UDID"
-          xcrun simctl bootstatus "$DEVICE_UDID" -b
-          xcrun simctl install "$DEVICE_UDID" "$APP"
-          xcrun simctl launch "$DEVICE_UDID" com.example.cinema
-          sleep 8
-          xcrun simctl io "$DEVICE_UDID" screenshot "$RUNNER_TEMP/cinema-screenshot.png"
-
-      - name: Upload app and screenshot
+      - name: Upload build and UI test artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Cinema-iOS-Simulator-Results
+          name: Cinema-iOS-UI-Demo
+          if-no-files-found: warn
           path: |
             ${{ runner.temp }}/CinemaDerivedData/Build/Products/Debug-iphonesimulator/Cinema.app
+            ${{ runner.temp }}/CinemaUITests.xcresult
+            ${{ runner.temp }}/cinema-ui-tests.log
+            ${{ runner.temp }}/cinema-ui-tests.mp4
+            ${{ runner.temp }}/cinema-video-recorder.log
             ${{ runner.temp }}/cinema-screenshot.png
-          if-no-files-found: warn
