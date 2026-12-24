@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct MovieDetailView: View {
     let movie: Movie
@@ -37,6 +38,84 @@ struct MovieDetailView: View {
         .ignoresSafeArea(edges: .top)
         .toolbar { ToolbarItem(placement: .navigationBarTrailing) { Button { dismiss() } label: { Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.white).padding(9).background(.black.opacity(0.55), in: Circle()) } } }
         .toolbar(.hidden, for: .navigationBar)
+        .background(InteractivePopGestureEnabler().allowsHitTesting(false))
     }
 }
+
+private struct InteractivePopGestureEnabler: UIViewControllerRepresentable {
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIViewController(context: Context) -> NavigationControllerAccessor {
+        let controller = NavigationControllerAccessor()
+        controller.onNavigationController = { navigationController in
+            context.coordinator.enablePopGesture(on: navigationController)
+        }
+        return controller
+    }
+
+    func updateUIViewController(_ controller: NavigationControllerAccessor, context: Context) {
+        if let navigationController = controller.navigationController {
+            context.coordinator.enablePopGesture(on: navigationController)
+        }
+    }
+
+    static func dismantleUIViewController(_ controller: NavigationControllerAccessor, coordinator: Coordinator) {
+        coordinator.restorePopGesture()
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        weak var navigationController: UINavigationController?
+        private var originalDelegate: UIGestureRecognizerDelegate?
+        private var originalIsEnabled = false
+
+        func enablePopGesture(on navigationController: UINavigationController) {
+            self.navigationController = navigationController
+            guard let popGesture = navigationController.interactivePopGestureRecognizer else { return }
+            if popGesture.delegate !== self {
+                originalDelegate = popGesture.delegate
+                originalIsEnabled = popGesture.isEnabled
+                popGesture.delegate = self
+            }
+            popGesture.isEnabled = true
+        }
+
+        func restorePopGesture() {
+            guard let popGesture = navigationController?.interactivePopGestureRecognizer,
+                  popGesture.delegate === self else { return }
+            popGesture.delegate = originalDelegate
+            popGesture.isEnabled = originalIsEnabled
+            originalDelegate = nil
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard (navigationController?.viewControllers.count ?? 0) > 1 else { return false }
+            return originalDelegate?.gestureRecognizerShouldBegin?(gestureRecognizer) ?? true
+        }
+
+        override func responds(to selector: Selector!) -> Bool {
+            super.responds(to: selector) || (originalDelegate?.responds(to: selector) ?? false)
+        }
+
+        override func forwardingTarget(for selector: Selector!) -> Any? {
+            if originalDelegate?.responds(to: selector) == true {
+                return originalDelegate
+            }
+            return super.forwardingTarget(for: selector)
+        }
+    }
+
+    final class NavigationControllerAccessor: UIViewController {
+        var onNavigationController: ((UINavigationController) -> Void)?
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            if let navigationController {
+                onNavigationController?(navigationController)
+            }
+        }
+    }
+}
+
 
